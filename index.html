@@ -473,5 +473,6 @@ new ResizeObserver(()=>drawMap()).observe($('#mc'));
   (function f(){ if(vis){ x.clearRect(0,0,c.width,c.height); x.lineWidth=1; for(const d of D){ x.strokeStyle=`rgba(220,210,180,${d.a})`; x.beginPath(); x.moveTo(d.x,d.y); x.lineTo(d.x-d.l*.18,d.y+d.l); x.stroke(); d.y+=d.v; d.x-=d.v*.18; if(d.y>c.height){ d.y=-20; d.x=Math.random()*c.width*1.2; } } } requestAnimationFrame(f); })(); } }
 const nl=(navigator.language||'pl').slice(0,2); setLang(load('od_lang')||({uk:'ua',ru:'ru',en:'en'}[nl]||'pl'));
 </script>
+<script src="/wallet-help.js" defer></script>
 </body>
 </html>

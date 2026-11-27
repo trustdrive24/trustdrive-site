@@ -263,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="f"><label data-i="name">Imię</label><input id="name" autocomplete="name" placeholder=" "></div>
         <div class="f"><label data-i="note">Uwagi (fotelik, przystanek…)</label><input id="cm" placeholder=" "></div>
         <div class="send">
-          <a class="wa" id="sendWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="wa" id="sendWa" data-keep="1" href="#" target="_blank" rel="noopener">WhatsApp</a>
           <a class="tg" id="sendTg" href="https://t.me/TrustDrive24_bot" target="_blank" rel="noopener">Telegram</a>
         </div>
         <p class="note" data-i="noteS">Wiadomość z detalami jest już gotowa — wystarczy wysłać.</p>
@@ -346,7 +346,11 @@ let L='pl', mode='t', cls='S-Class', salon=null;
 const t=k=>T[L][k]??T.pl[k];
 function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-function setLang(l){ if(!T[l]) l='pl'; L=l; document.documentElement.lang=l==='ua'?'uk':l; store('od_lang',l);
+const WAMSG={"pl": "Dzień dobry! Chcę zarezerwować transfer 🚘", "ua": "Добрий день! Хочу забронювати трансфер 🚘", "ru": "Здравствуйте! Хочу забронировать трансфер 🚘", "en": "Hello! I'd like to book a transfer 🚘"};
+function langLinks(l,src){ const m=(WAMSG[l]||WAMSG.pl)+(src?' ('+src+')':'');
+ document.querySelectorAll('a[href^="https://wa.me/48793426623"]').forEach(a=>{ if(a.dataset.keep) return; a.href='https://wa.me/48793426623?text='+encodeURIComponent(m); });
+ document.querySelectorAll('a[href^="https://t.me/TrustDrive24_bot"]').forEach(a=>{ a.href='https://t.me/TrustDrive24_bot?start='+({pl:'pl',ua:'ua',ru:'ru',en:'en'}[l]||'pl'); }); }
+function setLang(l){ if(!T[l]) l='pl'; L=l; try{langLinks(l,'trustdrive.pl')}catch(e){} document.documentElement.lang=l==='ua'?'uk':l; store('od_lang',l);
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i)); $$('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));
   $$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
   $('#places').innerHTML=PLACES[l].map(p=>`<option value="${p}">`).join('');

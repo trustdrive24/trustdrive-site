@@ -82,10 +82,14 @@ const T={
  ua:{tag:'Трансфер 24/7 · від економ до VIP',book:'Забронювати трансфер',bookS:'Ціна до поїздки · 30 секунд',waS:'Відповідаємо швидко · 24/7',call:'Подзвонити',wal:'Візитка в Apple Wallet',walS:'Збережіть нас у телефоні одним натиском',site:'Сайт і автопарк',fleet:'Автопарк',comf:'Комфорт',eco:'Економ'},
  ru:{tag:'Трансфер 24/7 · от эконома до VIP',book:'Забронировать трансфер',bookS:'Цена до поездки · 30 секунд',waS:'Отвечаем быстро · 24/7',call:'Позвонить',wal:'Визитка в Apple Wallet',walS:'Сохраните нас в телефоне одним нажатием',site:'Сайт и автопарк',fleet:'Автопарк',comf:'Комфорт',eco:'Эконом'},
  en:{tag:'Transfer 24/7 · from economy to VIP',book:'Book a transfer',bookS:'Price before the ride · 30 seconds',waS:'Fast replies · 24/7',call:'Call',wal:'Business card for Apple Wallet',walS:'Save us on your phone in one tap',site:'Website & fleet',fleet:'Fleet',comf:'Comfort',eco:'Economy'}};
+const WAMSG={"pl": "Dzień dobry! Chcę zarezerwować transfer 🚘", "ua": "Добрий день! Хочу забронювати трансфер 🚘", "ru": "Здравствуйте! Хочу забронировать трансфер 🚘", "en": "Hello! I'd like to book a transfer 🚘"};
+function langLinks(l,src){ const m=(WAMSG[l]||WAMSG.pl)+(src?' ('+src+')':'');
+ document.querySelectorAll('a[href^="https://wa.me/48793426623"]').forEach(a=>{ if(a.dataset.keep) return; a.href='https://wa.me/48793426623?text='+encodeURIComponent(m); });
+ document.querySelectorAll('a[href^="https://t.me/TrustDrive24_bot"]').forEach(a=>{ a.href='https://t.me/TrustDrive24_bot?start='+({pl:'pl',ua:'ua',ru:'ru',en:'en'}[l]||'pl'); }); }
 function set(l){ if(!T[l]) l='pl'; document.documentElement.lang=l==='ua'?'uk':l;
  document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i]; if(v) e.textContent=v;});
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
- try{localStorage.setItem('od_lang',l)}catch(e){} }
+ try{localStorage.setItem('od_lang',l)}catch(e){} langLinks(l,'OLYMPUS Links'); }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>set(b.dataset.l));
 let l='pl'; try{l=localStorage.getItem('od_lang')||''}catch(e){}
 if(!l){const n=(navigator.language||'pl').slice(0,2); l={uk:'ua',ru:'ru',en:'en'}[n]||'pl';}

@@ -18,7 +18,7 @@
   document.body.appendChild(d);
   d.querySelector('#wcx').onclick=function(){d.remove()};
   d.onclick=function(e){if(e.target===d)d.remove()};
-  d.querySelector('#wcp').onclick=function(){var u='https://trustdrive.pl/olympus.pkpass';
+  d.querySelector('#wcp').onclick=function(){var u=location.origin+'/links/';
    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){d.querySelector('#wcp').textContent=t[3]}).catch(function(){prompt('',u)});};
  }
  document.addEventListener('click',function(e){

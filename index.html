@@ -364,6 +364,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const PHONE='48793426623';
+const ORDER_HOOK=''; // Google Apps Script: заявки → Telegram владельцу + таблица клиентов
 const PLACES={
  pl:['Lotnisko Chopina (WAW)','Lotnisko Modlin (WMI)','Warszawa — centrum','Warszawa Centralna','Chełm','Lublin','Lotnisko Lublin (LUZ)','Kraków','Gdańsk','Łódź','Rzeszów','Kijów','Lwów','Łuck','Kowel','Berlin','Praga','Wiedeń'],
  en:['Chopin Airport (WAW)','Modlin Airport (WMI)','Warsaw — city centre','Warsaw Central Station','Chełm','Lublin','Lublin Airport (LUZ)','Kraków','Gdańsk','Łódź','Rzeszów','Kyiv','Lviv','Lutsk','Kovel','Berlin','Prague','Vienna'],
@@ -448,6 +449,7 @@ async function sendOrder(drv){
     'Typ':mode==='d'?'TRZEŹWY KIEROWCA':mode==='t'?'Transfer':'Na godziny','Skąd':$('#from').value,'Dokąd':mode==='t'?$('#to').value:'—','Godziny':mode==='t'?'—':$('#hrs').value,
     'Data':$('#date').value,'Godzina':$('#time').value,'Pasażerowie':$('#pax').value,'Bagaż':$('#bags').value,'Klasa':mode==='d'?'— (auto klienta)':cls+(salon&&cls==='Sprinter VIP'?' · '+salon:''),
     'Lot':$('#flWrap').classList.contains('hide')?'—':($('#flight').value.trim().toUpperCase()||'—'),'Uwagi':$('#cm').value.trim()||'—','Język':L,'Źródło':location.href,'Wiadomość':msg};
+  if(ORDER_HOOK){ try{ fetch(ORDER_HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}); }catch(e){} }
   try{ await Promise.race([fetch('https://formsubmit.co/ajax/olympus.trustdrive24@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}),new Promise(r=>setTimeout(r,6000))]); }catch(e){}
   $('#s2').classList.add('hide'); $('#s3').classList.remove('hide');
   $('#okP').textContent=drv?t('okDrv'):noWa?t('okNo'):t('okWa');
